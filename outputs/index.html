@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Site owner: add the Supabase project URL and public anon key before publishing. Never use a service-role key here.
-window.SHABD_CONFIG = window.SHABD_CONFIG || { url: "https://mbikyrojgmeuyoabcwab.supabase.co", anonKey: "https://mbikyrojgmeuyoabcwab.supabase.co" };
+window.SHABD_CONFIG = window.SHABD_CONFIG || { url: "https://mbikyrojgmeuyoabcwab.supabase.co", anonKey: "sb_publishable_W3gz8IuEJJ_cqEfEqnnQ1w_xiUF2U7W" };
 const $=s=>document.querySelector(s), STORE='shabd-wordbook-v1', NOTES='shabd-notes-v1';let current=null, activeUserId='', words=[], notes=[];function userKey(k){return k+':'+(activeUserId||'guest')}
 function readSaved(){try{return JSON.parse(localStorage.getItem(userKey(STORE))||'[]')}catch{return []}}
 function readNotes(){try{return JSON.parse(localStorage.getItem(userKey(NOTES))||'[]')}catch{return []}}
