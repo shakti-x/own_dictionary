@@ -86,4 +86,12 @@ async function lookupSelectedWord(saveAfter){const text=selectedText();if(!text)
 $('#highlightSelection').addEventListener('click',addHighlight);$('#lookupSelection').addEventListener('click',()=>lookupSelectedWord(false));$('#saveSelection').addEventListener('click',()=>lookupSelectedWord(true));$('#noteSelection').addEventListener('click',openReaderNote);
 $('#selectionTools').addEventListener('click',e=>{const action=e.target.dataset.action;if(action==='lookup')lookupSelectedWord(false);if(action==='save')lookupSelectedWord(true);if(action==='highlight')addHighlight();if(action==='note'){openReaderNote();$('#selectionTools').classList.remove('show')}});
 function saveReaderNoteFromForm(form){const note=$('#readerNoteBody').value.trim();if(!note||!readerBook)return;readerData.annotations.unshift({type:'note',book:readerBook,page:readerPage,text:selectedText(),note,title:$('#readerNoteTitle').value.trim(),created:new Date().toISOString()});saveReaderData();form.reset();renderAnnotations();toast('Reading note saved on this device.')}
-$('#readerNoteForm').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;if(!$('#readerNoteBody').value.trim()){toast('Write a note first.');return}if(!readerBook){toast('Open a book before saving a reading note.');return}if(!activeUserId){openAuthPrompt(()=>saveReaderNoteFromForm(form));return}saveReaderNoteFromForm(form)});</script></body></html>
+$('#readerNoteForm').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;if(!$('#readerNoteBody').value.trim()){toast('Write a note first.');return}if(!readerBook){toast('Open a book before saving a reading note.');return}if(!activeUserId){openAuthPrompt(()=>saveReaderNoteFromForm(form));return}saveReaderNoteFromForm(form)});</script><script>
+// Keep guest sign-in prompts working even if another script handler fails to attach.
+document.addEventListener('click',e=>{
+  const login=e.target.closest('#signOutTop');
+  if(login&&!activeUserId){e.preventDefault();e.stopImmediatePropagation();openAuthPrompt();return}
+  const save=e.target.closest('#save');
+  if(save&&!activeUserId){e.preventDefault();e.stopImmediatePropagation();if(current)openAuthPrompt(saveCurrentWord);else toast('Look up a word first.');}
+},true);
+</script></body></html>
