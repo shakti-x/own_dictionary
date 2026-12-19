@@ -108,4 +108,6 @@ document.addEventListener('click',e=>{
   const save=e.target.closest('#save');
   if(save&&!activeUserId){e.preventDefault();e.stopImmediatePropagation();if(current)openAuthPrompt(saveCurrentWord);else toast('Look up a word first.');}
 },true);
-</script></body></html>
+</script>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+</body></html>
